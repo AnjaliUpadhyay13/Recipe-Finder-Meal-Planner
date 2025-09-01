@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Finder & Meal Planner</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #fdf6f0; margin: 0; padding: 0 20px; transition: background 0.3s, color 0.3s; }
+  body.dark { background: #1e1e1e; color: #f1f1f1; }
+  h1, h2 { text-align: center; color: #2c3e50; }
+  body.dark h1, body.dark h2 { color: #ffb347; }
+  input, button { padding: 10px 15px; margin: 5px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+  input:focus { outline: none; border-color: #ff7f50; box-shadow: 0 0 5px rgba(255,127,80,0.5); }
+  button { background: #ff7f50; color: white; border: none; cursor: pointer; transition: 0.3s; }
+  button:hover { background: #e0663f; }
+  .container { display: flex; flex-wrap: wrap; justify-content: space-around; margin-top: 20px; }
+  .card { background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 15px; margin: 10px; width: 300px; min-height: 100px; cursor: pointer; transition: transform 0.2s; }
+  body.dark .card { background: #2c2c2c; color: white; }
+  .card:hover { transform: scale(1.02); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+  .shopping-item { display: flex; align-items: center; margin: 5px 0; }
+  .shopping-item input[type="checkbox"] { margin-right: 10px; transform: scale(1.2); }
+  .checked { text-decoration: line-through; color: gray; }
+  .recipe-img { width: 100%; border-radius: 10px; margin-top: 10px; }
+  @media screen and (max-width: 700px) { .card { width: 90%; } }
+</style>
+</head>
+<body>
+
+<h1>Recipe Finder & Meal Planner</h1>
+<div style="text-align:center;">
+  <input type="text" id="searchInput" placeholder="Enter an ingredient">
+  <button onclick="searchRecipes()">Search Recipe</button>
+  <button onclick="startVoiceSearch()">🎤 Voice Search</button>
+  <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+</div>
+
+<h2>Recipes:</h2>
+<div id="recipeList" class="container"></div>
+
+<h2>Recipe Ingredients:</h2>
+<div id="recipeIngredients" class="container"></div>
+
+<h2>Weekly Meal Plan:</h2>
+<div style="text-align:center;">
+  <button onclick="generateMealPlan()">Generate Meal Plan</button>
+  <button onclick="downloadMealPlanPDF()">📄 Download Meal Plan PDF</button>
+</div>
+<div id="mealPlan" class="container"></div>
+
+<h2>Shopping List:</h2>
+<div id="shoppingList" class="container"></div>
+<div style="text-align:center;">
+  <input type="text" id="listName" placeholder="Enter list name">
+  <button onclick="generateShoppingList()">Generate Shopping List</button>
+  <button onclick="saveShoppingList()">💾 Save List</button>
+  <button onclick="loadShoppingLists()">📂 Load Lists</button>
+  <button onclick="downloadPDF()">📄 Download PDF</button>
+</div>
+<div id="savedLists" class="container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
